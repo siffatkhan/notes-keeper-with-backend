@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keeper - Notes App</title>
+    <link href="https://fonts.googleapis.com/css2?family=McLaren&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1>Keeper
+                    <span class="material-symbols-rounded">lightbulb</span>
+                </h1>
+                <input type="text" id="search-input" class="search-box" placeholder="Search notes...">
+            </div>
+        </header>
+
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <button id="nav-all" class="nav-item active" data-view="notes">
+                    <span class="material-symbols-rounded">note</span>
+                    <span>All Notes</span>
+                </button>
+                <button id="nav-categories" class="nav-item" data-view="categories">
+                    <span class="material-symbols-rounded">label</span>
+                    <span>Categories</span>
+                </button>
+                <button id="nav-trash" class="nav-item" data-view="trash">
+                    <span class="material-symbols-rounded">delete</span>
+                    <span>Trash</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <!-- Notes View -->
+            <div id="notes-view" class="view-container active">
+                <form id="note-form" class="note-form">
+                    <input
+                        id="note-title"
+                        type="text"
+                        placeholder="Title"
+                        autocomplete="off"
+                    />
+                    <textarea
+                        id="note-content"
+                        placeholder="Take a note..."
+                        rows="3"
+                    ></textarea>
+                    
+                    <div class="form-row">
+                        <select id="note-category" class="form-select">
+                            <option value="General">General</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Ideas">Ideas</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Todo">Todo</option>
+                        </select>
+                    </div>
+
+                    <div class="color-picker-container">
+                        <label>Choose Color:</label>
+                        <div class="color-swatches">
+                            <button type="button" class="color-swatch" data-color="#FFE082" style="background-color: #FFE082;" title="Yellow"></button>
+                            <button type="button" class="color-swatch" data-color="#F8BBD0" style="background-color: #F8BBD0;" title="Pink"></button>
+                            <button type="button" class="color-swatch" data-color="#BBDEFB" style="background-color: #BBDEFB;" title="Blue"></button>
+                            <button type="button" class="color-swatch" data-color="#C5E1A5" style="background-color: #C5E1A5;" title="Green"></button>
+                            <button type="button" class="color-swatch" data-color="#FFE0B2" style="background-color: #FFE0B2;" title="Orange"></button>
+                            <button type="button" class="color-swatch" data-color="#E1BEE7" style="background-color: #E1BEE7;" title="Purple"></button>
+                        </div>
+                        <input type="hidden" id="note-color" value="#FFE082">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Note</button>
+                    <small id="error-message" class="error-message"></small>
+                </form>
+
+                <div class="notes-container" id="notes-container"></div>
+            </div>
+
+            <!-- Categories View -->
+            <div id="categories-view" class="view-container">
+                <div class="categories-container" id="categories-container"></div>
+            </div>
+
+            <!-- Trash View -->
+            <div id="trash-view" class="view-container">
+                <div class="trash-header">
+                    <h2>Trash</h2>
+                    <button id="empty-trash-btn" class="btn-danger" style="display: none;">
+                        <span class="material-symbols-rounded">delete_forever</span> Empty Trash
+                    </button>
+                </div>
+                <div class="trash-container" id="trash-container"></div>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal" title="Close">&times;</span>
+                <h2>Edit Note</h2>
+                
+                <form id="edit-form">
+                    <input type="hidden" id="edit-note-id">
+                    
+                    <input
+                        id="edit-title"
+                        type="text"
+                        placeholder="Title"
+                        autocomplete="off"
+                    />
+                    <textarea
+                        id="edit-content"
+                        placeholder="Note content..."
+                        rows="8"
+                    ></textarea>
+
+                    <div class="form-row">
+                        <select id="edit-category" class="form-select">
+                            <option value="General">General</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Ideas">Ideas</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Todo">Todo</option>
+                        </select>
+                    </div>
+
+                    <div class="color-picker-container">
+                        <label>Choose Color:</label>
+                        <div class="color-swatches">
+                            <button type="button" class="color-swatch" data-color="#FFE082" style="background-color: #FFE082;" title="Yellow"></button>
+                            <button type="button" class="color-swatch" data-color="#F8BBD0" style="background-color: #F8BBD0;" title="Pink"></button>
+                            <button type="button" class="color-swatch" data-color="#BBDEFB" style="background-color: #BBDEFB;" title="Blue"></button>
+                            <button type="button" class="color-swatch" data-color="#C5E1A5" style="background-color: #C5E1A5;" title="Green"></button>
+                            <button type="button" class="color-swatch" data-color="#FFE0B2" style="background-color: #FFE0B2;" title="Orange"></button>
+                            <button type="button" class="color-swatch" data-color="#E1BEE7" style="background-color: #E1BEE7;" title="Purple"></button>
+                        </div>
+                        <input type="hidden" id="edit-color" value="#FFE082">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary" id="cancel-edit">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>Copyright ⓒ <span id="year"></span></p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

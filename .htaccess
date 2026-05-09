@@ -1,0 +1,15 @@
+# Enable CORS for API requests (if using Apache)
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+# Rewrite rules
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Protect the backend folder from direct access (optional)
+    # RewriteRule ^backend/(.*)$ - [F]
+</IfModule>
